@@ -2,17 +2,19 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-export default function NutrientList() {
+export default function NutrientList({ dataUrl = '/data/foods.json' }) {
   const [foods, setFoods] = useState([]);
   const [loadError, setLoadError] = useState(false);
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
-    fetch('/data/foods.json')
+    setFoods([]);
+    setLoadError(false);
+    fetch(dataUrl)
       .then(res => res.json())
       .then(setFoods)
       .catch(() => setLoadError(true));
-  }, []);
+  }, [dataUrl]);
 
   const nutrientCounts = useMemo(() => {
     const counts = new Map();

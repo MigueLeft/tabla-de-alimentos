@@ -15,6 +15,9 @@ export default function Home() {
         <p className="nav-link">
           <Link href="/nutrientes">Ver lista completa de nutrientes &raquo;</Link>
         </p>
+        <p className="nav-link">
+          <Link href="/sr-legacy">Ir a la tabla de SR Legacy &raquo;</Link>
+        </p>
       </header>
       <FoodList />
     </>

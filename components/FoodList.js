@@ -5,7 +5,7 @@ import { escapeHtml, formatValue } from '../lib/format';
 
 const PAGE_SIZE = 20;
 
-export default function FoodList() {
+export default function FoodList({ dataUrl = '/data/foods.json' }) {
   const [foods, setFoods] = useState([]);
   const [loadError, setLoadError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -14,11 +14,16 @@ export default function FoodList() {
   const [nutrientFilter, setNutrientFilter] = useState('');
 
   useEffect(() => {
-    fetch('/data/foods.json')
+    setFoods([]);
+    setLoadError(false);
+    setCurrentPage(1);
+    setCurrentFoodIndex(null);
+    setSelectedIndices(new Set());
+    fetch(dataUrl)
       .then(res => res.json())
       .then(setFoods)
       .catch(() => setLoadError(true));
-  }, []);
+  }, [dataUrl]);
 
   const totalPages = Math.max(1, Math.ceil(foods.length / PAGE_SIZE));
   const start = (currentPage - 1) * PAGE_SIZE;
